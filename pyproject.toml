@@ -4,18 +4,49 @@ version = "0.1.0"
 description = "Analyzing the CMV ECOcluster."
 readme = "README.md"
 requires-python = ">=3.11"
+# What the importable package needs, kept to the library's own imports so a project depending on
+# cmvividly (e.g. incrops, for the ECOcluster loaders) does not inherit the site's toolchain.
+# Notebooks, Quarto and the dev container live in the `site` group below, which this project
+# installs by default (see [tool.uv]).
 dependencies = [
-    "jupyterlab>=4.2,<4.3",
-    "matplotlib>=3.8",
     "pandas>=2.2",
-    "ipykernel>=6.29",
-    "jupyter>=1.1.1",
     "numpy>=2.4.6",
+    # data/access.py reads parquet
+    "pyarrow>=25.0.0",
+    # data/ecocluster_graph.py
+    "networkx>=3.6.1",
+    # Hamming-distance sequence pairs and graphs live in portmanteau; this package used
+    # to carry its own copy. Pinned to a release tag: v0.10.0 is the first that contains
+    # `portmanteau.sequence.hamming_n_graph`, which is why this was a bare commit before.
+    # An unpinned `git+` would mean "whatever main is at install time"; uv.lock records the
+    # exact commit the tag resolved to, so the tag is for readers and the lock is the pin.
+    "portmanteau[sequence,publicdb] @ git+https://github.com/dhmay/portmanteau.git@v0.10.0",
+]
+
+[project.optional-dependencies]
+# cmvividly.plots
+plots = [
+    "matplotlib>=3.8",
     "seaborn>=0.13.2",
     "plotly>=6.9.0",
-    "altair>=6.2.2",
-    "pyarrow>=25.0.0",
+    "matplotlib-venn>=1.1.2",
     "scikit-learn>=1.9.0",
+    "ipykernel>=6.29",
+]
+
+[tool.uv]
+package = true
+# A plain `uv sync` here (CI, codespace, local) still installs everything the site needs.
+default-groups = ["dev", "site"]
+
+[dependency-groups]
+# Notebooks, the Quarto site and the dev container. Not installed by projects that depend on
+# cmvividly.
+site = [
+    "cmvividly[plots]",
+    "jupyterlab>=4.2,<4.3",
+    "jupyter>=1.1.1",
+    "altair>=6.2.2",
     "requests>=2.34.2",
     "tqdm>=4.68.4",
     "python-dotenv>=1.2.2",
@@ -29,20 +60,7 @@ dependencies = [
     "pyright==1.1.411",
     "jupyterlab-extensions==0.0.1",
     "jupyter-copilot==0.1.5",
-    "matplotlib-venn>=1.1.2",
-    "networkx>=3.6.1",
-    # Hamming-distance sequence pairs and graphs live in portmanteau; this package used
-    # to carry its own copy. Pinned to a release tag: v0.10.0 is the first that contains
-    # `portmanteau.sequence.hamming_n_graph`, which is why this was a bare commit before.
-    # An unpinned `git+` would mean "whatever main is at install time"; uv.lock records the
-    # exact commit the tag resolved to, so the tag is for readers and the lock is the pin.
-    "portmanteau[sequence,publicdb] @ git+https://github.com/dhmay/portmanteau.git@v0.10.0",
 ]
-
-[tool.uv]
-package = true
-
-[dependency-groups]
 dev = [
     "pytest>=9.1.1",
     "ruff>=0.15.21",

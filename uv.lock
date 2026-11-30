@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -380,34 +380,22 @@ name = "cmvividly"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "altair" },
-    { name = "dask" },
-    { name = "distributed" },
-    { name = "duckdb" },
-    { name = "ipykernel" },
-    { name = "itables" },
-    { name = "jupyter" },
-    { name = "jupyter-copilot" },
-    { name = "jupyterlab" },
-    { name = "jupyterlab-extensions" },
-    { name = "matplotlib" },
-    { name = "matplotlib-venn" },
     { name = "networkx" },
-    { name = "nodeenv" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pandas" },
-    { name = "pip" },
-    { name = "plotly" },
-    { name = "polars" },
     { name = "portmanteau", extra = ["publicdb", "sequence"] },
     { name = "pyarrow" },
-    { name = "pyright" },
-    { name = "python-dotenv" },
-    { name = "requests" },
+]
+
+[package.optional-dependencies]
+plots = [
+    { name = "ipykernel" },
+    { name = "matplotlib" },
+    { name = "matplotlib-venn" },
+    { name = "plotly" },
     { name = "scikit-learn" },
     { name = "seaborn" },
-    { name = "tqdm" },
 ]
 
 [package.dev-dependencies]
@@ -415,42 +403,65 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+site = [
+    { name = "altair" },
+    { name = "cmvividly", extra = ["plots"] },
+    { name = "dask" },
+    { name = "distributed" },
+    { name = "duckdb" },
+    { name = "itables" },
+    { name = "jupyter" },
+    { name = "jupyter-copilot" },
+    { name = "jupyterlab" },
+    { name = "jupyterlab-extensions" },
+    { name = "nodeenv" },
+    { name = "pip" },
+    { name = "polars" },
+    { name = "pyright" },
+    { name = "python-dotenv" },
+    { name = "requests" },
+    { name = "tqdm" },
+]
 
 [package.metadata]
 requires-dist = [
-    { name = "altair", specifier = ">=6.2.2" },
-    { name = "dask", specifier = ">=2026.7.0" },
-    { name = "distributed", specifier = ">=2026.7.0" },
-    { name = "duckdb", specifier = ">=1.5.4" },
-    { name = "ipykernel", specifier = ">=6.29" },
-    { name = "itables", specifier = ">=2.9.1" },
-    { name = "jupyter", specifier = ">=1.1.1" },
-    { name = "jupyter-copilot", specifier = "==0.1.5" },
-    { name = "jupyterlab", specifier = ">=4.2,<4.3" },
-    { name = "jupyterlab-extensions", specifier = "==0.0.1" },
-    { name = "matplotlib", specifier = ">=3.8" },
-    { name = "matplotlib-venn", specifier = ">=1.1.2" },
+    { name = "ipykernel", marker = "extra == 'plots'", specifier = ">=6.29" },
+    { name = "matplotlib", marker = "extra == 'plots'", specifier = ">=3.8" },
+    { name = "matplotlib-venn", marker = "extra == 'plots'", specifier = ">=1.1.2" },
     { name = "networkx", specifier = ">=3.6.1" },
-    { name = "nodeenv", specifier = "==1.10.0" },
     { name = "numpy", specifier = ">=2.4.6" },
     { name = "pandas", specifier = ">=2.2" },
-    { name = "pip", specifier = "==25.0.1" },
-    { name = "plotly", specifier = ">=6.9.0" },
-    { name = "polars", specifier = ">=1.42.1" },
+    { name = "plotly", marker = "extra == 'plots'", specifier = ">=6.9.0" },
     { name = "portmanteau", extras = ["sequence", "publicdb"], git = "https://github.com/dhmay/portmanteau.git?rev=v0.10.0" },
     { name = "pyarrow", specifier = ">=25.0.0" },
-    { name = "pyright", specifier = "==1.1.411" },
-    { name = "python-dotenv", specifier = ">=1.2.2" },
-    { name = "requests", specifier = ">=2.34.2" },
-    { name = "scikit-learn", specifier = ">=1.9.0" },
-    { name = "seaborn", specifier = ">=0.13.2" },
-    { name = "tqdm", specifier = ">=4.68.4" },
+    { name = "scikit-learn", marker = "extra == 'plots'", specifier = ">=1.9.0" },
+    { name = "seaborn", marker = "extra == 'plots'", specifier = ">=0.13.2" },
 ]
+provides-extras = ["plots"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "ruff", specifier = ">=0.15.21" },
+]
+site = [
+    { name = "altair", specifier = ">=6.2.2" },
+    { name = "cmvividly", extras = ["plots"] },
+    { name = "dask", specifier = ">=2026.7.0" },
+    { name = "distributed", specifier = ">=2026.7.0" },
+    { name = "duckdb", specifier = ">=1.5.4" },
+    { name = "itables", specifier = ">=2.9.1" },
+    { name = "jupyter", specifier = ">=1.1.1" },
+    { name = "jupyter-copilot", specifier = "==0.1.5" },
+    { name = "jupyterlab", specifier = ">=4.2,<4.3" },
+    { name = "jupyterlab-extensions", specifier = "==0.0.1" },
+    { name = "nodeenv", specifier = "==1.10.0" },
+    { name = "pip", specifier = "==25.0.1" },
+    { name = "polars", specifier = ">=1.42.1" },
+    { name = "pyright", specifier = "==1.1.411" },
+    { name = "python-dotenv", specifier = ">=1.2.2" },
+    { name = "requests", specifier = ">=2.34.2" },
+    { name = "tqdm", specifier = ">=4.68.4" },
 ]
 
 [[package]]

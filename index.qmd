@@ -29,7 +29,7 @@ I made available in July 2026: The **CMV ECOcluster**.
 We mined >30,000 T-cell receptor (TCR) repertoires to find **ECOclusters**:
 groups of TCRs that tend to occur in the same people. Each ECOcluster putatively represents
 humanity's collective, shared response to a virus, bacterium or other prevalent exposure
-([preprint](https://www.biorxiv.org/content/10.1101/2024.03.26.583354){target="_blank" rel="noopener noreferrer"} in bioRxiv,
+([published](https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2026.1944643/full){target="_blank" rel="noopener noreferrer"} in Frontiers in Immunology,
 [explainer](https://globalforum.diaglobal.org/issue/january-2025/#ecoclusters){target="_blank" rel="noopener noreferrer"} in DIA Global Forum)
 
 The **CMV ECOcluster** ([download](https://www.biorxiv.org/content/10.1101/2024.03.26.583354v3.supplementary-material){target="_blank" rel="noopener noreferrer"})
